@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Protap Clothes</title>
+<title>Choice X</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="description" content="Protap Clothes: classic, decent clothing from Barisal. Order T-shirts online with delivery across Bangladesh.">
-<meta property="og:title" content="Protap Clothes"><meta property="og:description" content="Classic, decent clothing from Barisal. Order online with delivery across Bangladesh."><meta property="og:type" content="website"><meta name="theme-color" content="#f2f2f2">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Protap Clothes","description":"Classic, decent clothing from Barisal, Bangladesh.","address":{"@type":"PostalAddress","addressLocality":"Barisal","addressCountry":"BD"}}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<meta name="description" content="Choice X: classic, decent clothing from Barisal. Order T-shirts online with delivery across Bangladesh.">
+<meta property="og:title" content="Choice X"><meta property="og:description" content="Classic, decent clothing from Barisal. Order online with delivery across Bangladesh."><meta property="og:type" content="website"><meta name="theme-color" content="#f2f2f2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Choice X","description":"Classic, decent clothing from Barisal, Bangladesh.","address":{"@type":"PostalAddress","addressLocality":"Barisal","addressCountry":"BD"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&family=Chakra+Petch:ital,wght@1,700&display=swap">
 <style>
 :root{--bg:#0b0a09;--ink:#f3ede0;--mut:rgba(243,237,224,.66);--gold:#c8aa6e;--line:rgba(243,237,224,.16);--glass:rgba(243,237,224,.08);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
@@ -151,6 +151,9 @@ footer{color:var(--mut);letter-spacing:.04em;text-transform:none;font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:22px;max-width:1000px}
 .stat{background:#fff;border-radius:20px;padding:18px 20px}.stat b{display:block;font-size:26px;letter-spacing:-.02em}.stat span{color:var(--mut);font-size:13px}
 .bars{display:flex;align-items:flex-end;gap:6px;height:130px;padding-bottom:22px}.bars div{flex:1;background:#111;border-radius:6px 6px 0 0;min-height:2px;position:relative}.bars i{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--mut);font-style:normal}
+.wm{font-family:'Chakra Petch','Arial Narrow',Arial,sans-serif;font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.06em;display:inline-flex;align-items:center;gap:8px;line-height:1;font-size:1.12em}
+.wm b{font-weight:700;font-style:italic}
+.wm i{font-style:italic;font-weight:700;letter-spacing:0;background:#111;color:#fff;padding:5px 12px 5px 10px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));transform:skewX(-10deg)}
 </style></head><body>
 
 <div class="cur" id="cur"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -160,7 +163,7 @@ footer{color:var(--mut);letter-spacing:.04em;text-transform:none;font-size:13px}
 <script>
 /* ===== SETTINGS: edit these (see README) ===== */
 const SUPABASE_URL='https://twttdcgiotreqdrdnndp.supabase.co',SUPABASE_ANON_KEY='sb_publishable_TgfpK5mT5SzMt6dGW9rSKQ_lkJ_jWcF';
-const SHOP='Protap Clothes',SHOP_EMAIL='protaprana29@gmail.com',NOTIFY_EMAIL='protaprana29@gmail.com',ADDR='Mehendiganj, Barisal',BKASH='01XXXXXXXXX',NAGAD='01XXXXXXXXX',PHONE='01XXXXXXXXX',DELIVERY_TIME='2–5 working days',RETURN_DAYS=7,SHIP=100,SHIP_LOCAL=60,LOCAL_DISTRICT='Barisal'; /* delivery fees must match update-2.sql */
+const SHOP='Choice X',SHOP_EMAIL='protaprana29@gmail.com',NOTIFY_EMAIL='protaprana29@gmail.com',ADDR='Mehendiganj, Barisal',BKASH='01XXXXXXXXX',NAGAD='01XXXXXXXXX',PHONE='01XXXXXXXXX',DELIVERY_TIME='2–5 working days',RETURN_DAYS=7,SHIP=100,SHIP_LOCAL=60,LOCAL_DISTRICT='Barisal'; /* delivery fees must match update-2.sql */
 /* ============================================= */
 const $=s=>document.querySelector(s);
 const sb=(window.supabase&&!SUPABASE_URL.startsWith('PASTE'))?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
@@ -186,12 +189,16 @@ const mapP=r=>{const cs=(Array.isArray(r.colors)?r.colors:[]).map(c=>typeof c===
 async function loadProducts(){const r=await sb.from('products').select('*').eq('active',true).order('id',{ascending:false});if(r.error)throw r.error;PR=(r.data||[]).map(mapP)}
 async function refreshUser(s){U=s?{id:s.user.id,e:s.user.email,n:(s.user.user_metadata&&s.user.user_metadata.name)||s.user.email.split('@')[0]}:null;ADMIN=false;if(U){const r=await sb.rpc('is_admin');ADMIN=r.data===true}}
 /* ---------- 3D ---------- */
+function drawLogo(c,lg){c.clearRect(0,0,512,256);c.save();const k=.22,y0=128;c.setTransform(1,0,-k,1,k*y0,0);c.fillStyle=lg;c.textBaseline='middle';c.textAlign='left';
+ c.font='italic 800 72px "Chakra Petch",Inter,Arial,sans-serif';const w=c.measureText('CHOICE').width,gap=26,bw=92,x0=(512-(w+gap+bw))/2,a=x0+w+gap;
+ c.fillText('CHOICE',x0,y0);c.beginPath();c.moveTo(a,y0-40);c.lineTo(a+bw-18,y0-40);c.lineTo(a+bw,y0-22);c.lineTo(a+bw,y0+40);c.lineTo(a+18,y0+40);c.lineTo(a,y0+22);c.closePath();c.fill();
+ c.globalCompositeOperation='destination-out';c.textAlign='center';c.font='italic 800 66px "Chakra Petch",Inter,Arial,sans-serif';c.fillText('X',a+bw/2,y0+2);c.restore()}
 function shirt(col,lg){
  const s=new THREE.Shape();s.moveTo(-.9,-1.3);[[.9,-1.3],[.9,.25],[1.45,0],[1.75,.55],[.75,1.25],[.38,1.25]].forEach(p=>s.lineTo(...p));
  s.quadraticCurveTo(0,.6,-.38,1.25);[[-.75,1.25],[-1.75,.55],[-1.45,0],[-.9,.25]].forEach(p=>s.lineTo(...p));s.closePath();
  const g=new THREE.ExtrudeGeometry(s,{depth:.22,bevelEnabled:true,bevelThickness:.14,bevelSize:.1,bevelSegments:6,curveSegments:24});g.center();
  const m=new THREE.MeshStandardMaterial({color:col,roughness:.9}),grp=new THREE.Group();grp.add(new THREE.Mesh(g,m));
- const cv=document.createElement('canvas');cv.width=512;cv.height=256;const x=cv.getContext('2d');x.fillStyle=lg;x.textAlign='center';x.font='600 74px Georgia';x.fillText('PROTAP',256,120);x.font='26px Georgia';x.fillText('·  C L O T H E S  ·',256,170);
+ const cv=document.createElement('canvas');cv.width=512;cv.height=256;const x=cv.getContext('2d');drawLogo(x,lg);
  const t=new THREE.CanvasTexture(cv),mk=()=>new THREE.Mesh(new THREE.PlaneGeometry(1.1,.55),new THREE.MeshBasicMaterial({map:t,transparent:true})),a=mk(),b=mk();
  a.position.set(0,.3,.255);b.position.set(0,.3,-.255);b.rotation.y=Math.PI;grp.add(a,b);return{grp,m,t};
 }
@@ -265,7 +272,7 @@ function home(){const T=PR.slice(0,2),C=cats(),S=PR.filter(p=>p.sp>0),mx=S.reduc
 const app=$('#app'),cur=$('#cur'),ERR='<main class="page"><h1 class="big">Something went wrong</h1><p style="margin-top:20px"><a class="btn" href="#shop">Back to collection</a></p></main>';
 function navbar(){const n=cart().reduce((a,b)=>a+b.q,0),h=location.hash.slice(1);
  const L=[['home','Home'],['shop','Collection'],['wishlist','Wishlist']].concat(U?[['orders','Orders']]:[]).concat([['contact','Contact']]).concat(ADMIN?[['admin','Admin<span class="badge" id="nb" style="display:none"></span>']]:[]).map(([k,t])=>`<a class="${h==k?'on':''} ${k=='home'||k=='orders'?'h':''}" href="#${k}">${t}</a>`).join('');
- return `<nav><a class="logo" href="#home" style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="" style="height:34px;width:auto">Protap Clothes</a><div class="acts"><a class="mcart" href="#cart">Cart<span class="badge">${n}</span></a><button class="mb" id="mb" aria-label="Menu">☰</button></div><div class="links">${L}<a href="#cart">Cart<span class="badge">${n}</span></a>${U?'<a class="h" id="lo">Logout</a>':'<a href="#login" style="color:var(--gold)">Login</a>'}</div></nav>`}
+ return `<nav><a class="logo" href="#home" style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="" style="height:34px;width:auto"><span class="wm"><b>Choice</b><i>X</i></span></a><div class="acts"><a class="mcart" href="#cart">Cart<span class="badge">${n}</span></a><button class="mb" id="mb" aria-label="Menu">☰</button></div><div class="links">${L}<a href="#cart">Cart<span class="badge">${n}</span></a>${U?'<a class="h" id="lo">Logout</a>':'<a href="#login" style="color:var(--gold)">Login</a>'}</div></nav>`}
 function mountNav(){app.insertAdjacentHTML('afterbegin',navbar());const lo=$('#lo'),mb=$('#mb'),nv=$('nav');if(mb)mb.onclick=()=>{nv.classList.toggle('open');mb.textContent=nv.classList.contains('open')?'✕':'☰'};document.querySelectorAll('nav .links a').forEach(a=>a.addEventListener('click',()=>nv.classList.remove('open')));if(lo)lo.onclick=async()=>{await sb.auth.signOut();await refreshUser(null);location.hash='home';go()};
  clearInterval(window._pt);if(ADMIN){const pend=()=>sb.from('orders').select('id',{count:'exact',head:true}).eq('status','Pending').then(r=>{const c=r&&r.count;document.title=(c?'('+c+') ':'')+SHOP;const b=$('#nb');if(b){b.textContent=c||'';b.style.display=c?'':'none'}});pend();window._pt=setInterval(pend,60000)}}
 const PUB=['home','shop','cart','contact','policy','privacy','login','wishlist'];
@@ -279,7 +286,7 @@ function go(){const h=location.hash.slice(1)||'home',pub=PUB.includes(h)||/^prod
 addEventListener('hashchange',go);
 /* ---------- pages ---------- */
 function login(){let mode='in';
- const draw=()=>{app.innerHTML=`<div class="auth"><div class="glass"><img src="logo.png" alt="" style="display:block;height:84px;width:auto;margin:0 auto 12px"><div class="logo" style="text-align:center;font-size:30px">Protap Clothes</div><p style="text-align:center;color:var(--mut);margin:6px 0 20px">Please sign in to enter the store</p>
+ const draw=()=>{app.innerHTML=`<div class="auth"><div class="glass"><img src="logo.png" alt="" style="display:block;height:84px;width:auto;margin:0 auto 12px"><div class="logo" style="text-align:center;font-size:30px"><span class="wm"><b>Choice</b><i>X</i></span></div><p style="text-align:center;color:var(--mut);margin:6px 0 20px">Please sign in to enter the store</p>
  <div class="tabs"><span class="${mode!='up'?'on':''}" data-m="in">Sign in</span><span class="${mode=='up'?'on':''}" data-m="up">Create account</span></div>
  ${mode=='up'?'<label>Full name</label><input id="n">':''}<label>Email</label><input id="e" type="email" inputmode="email" autocapitalize="none" autocomplete="email" autocorrect="off" spellcheck="false">${mode=='forgot'?'':`<label>Password</label><input id="p" type="password" autocomplete="${mode=='up'?'new-password':'current-password'}"><label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="sp" style="width:auto"> Show password</label>`}
  <div class="err" id="er"></div><button class="btn" style="width:100%;justify-content:center;margin-top:8px" id="ok">${mode=='in'?'Sign in':mode=='up'?'Create account':'Send reset link'}</button>${mode=='in'?'<p style="text-align:center;margin-top:14px"><a id="fg" style="color:var(--mut);font-size:13px">Forgot password?</a></p>':''}<p style="text-align:center;margin-top:10px"><a href="#home" style="color:var(--mut);font-size:13px">← Back to store</a></p></div></div>`;
@@ -309,7 +316,7 @@ function product(id){const p=PR.find(x=>x.id==id);if(!p){location.hash='shop';re
  const showImg=()=>{const L=imgs(),md=$('#md');md.innerHTML=L.length?`<div style="display:flex;flex-direction:column;height:100%"><div style="flex:1;min-height:0"><img alt="" src="${esc(L[gi]||L[0])}" style="width:100%;height:100%;object-fit:contain"></div>${L.length>1?`<div style="display:flex;gap:8px;padding:8px;overflow-x:auto">${L.map((u,i)=>`<img data-g="${i}" alt="" src="${esc(u)}" style="height:56px;width:56px;object-fit:cover;cursor:pointer;flex:none;border:2px solid ${i==gi?'var(--gold)':'transparent'}">`).join('')}</div>`:''}</div>`:'<p style="padding:30px;color:var(--mut)">No photo for this colour yet.</p>';
   md.querySelectorAll('[data-g]').forEach(i=>i.onclick=()=>{gi=+i.dataset.g;showImg()})};
  $('#sw').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;ci=+i;gi=0;[...$('#sw').children].forEach((b,k)=>b.classList.toggle('on',k==ci));const h=p.cols[ci];o.m.color.set(h);
-  const c=o.t.image.getContext('2d');c.clearRect(0,0,512,256);c.fillStyle=lgc(h);c.textAlign='center';c.font='600 74px Georgia';c.fillText('PROTAP',256,120);c.font='26px Georgia';c.fillText('·  C L O T H E S  ·',256,170);o.t.needsUpdate=true;if(tab=='img')showImg()};
+  const c=o.t.image.getContext('2d');drawLogo(c,lgc(h));o.t.needsUpdate=true;if(tab=='img')showImg()};
  $('#sz').onclick=e=>{if(e.target.tagName!='SPAN')return;sz=e.target.textContent;[...$('#sz').children].forEach(s=>s.classList.toggle('on',s==e.target))};
  const show=t=>{tab=t;const md=$('#md');$('#v').style.display=t=='3d'?'':'none';md.style.display=t=='3d'?'none':'';
   if(t=='img')showImg();else if(t=='vid')md.innerHTML=`<video controls playsinline autoplay muted loop src="${esc(p.vid)}" style="width:100%;height:100%;object-fit:contain"></video>`;else{md.innerHTML='';setTimeout(()=>dispatchEvent(new Event('resize')),0)}};
@@ -417,7 +424,7 @@ $('#stest').onclick=async()=>{const m=$('#smsg'),k=$('#snk').value.trim(),em=$('
  app.querySelectorAll('[data-ra]').forEach(a=>a.onclick=async()=>{await sb.from('reviews').update({approved:true}).eq('id',a.dataset.ra);admin().then(mountNav)});
  app.querySelectorAll('[data-rd]').forEach(a=>a.onclick=async()=>{if(!confirm('Delete this review?'))return;await sb.from('reviews').delete().eq('id',a.dataset.rd);admin().then(mountNav)});
  $('#csv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Order','Date','Name','Phone','Address','District','Payment','TrxID','Items','Total','Discount','Coupon','Status','Courier','Tracking']].concat((od.data||[]).map(o=>['PC'+o.id,new Date(o.created_at).toLocaleString('en-GB'),o.name,o.phone,o.address,o.district,o.payment_method,o.trx_id,(o.items||[]).map(i=>i.n+' '+(i.k||'')+' '+i.s+' x'+i.q).join('; '),o.total,o.discount||0,o.coupon||'',o.status,o.courier||'',o.tracking||'']));
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}));a.download='protap-orders-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}));a.download='choicex-orders-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()};
  
  app.querySelectorAll('[data-d]').forEach(a=>a.onclick=async()=>{if(!confirm('Delete this product?'))return;await sb.from('products').delete().eq('id',a.dataset.d);await loadProducts();admin().then(mountNav)});
  app.querySelectorAll('[data-e]').forEach(a=>a.onclick=()=>editP((pr.data||[]).find(x=>x.id==a.dataset.e),async()=>{await loadProducts();admin().then(mountNav)}));
@@ -475,6 +482,7 @@ app.addEventListener('click',e=>{const t=e.target,a=t.closest&&t.closest('[data-
 app.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card .ph');if(!c||e.pointerType==='touch')return;const r=c.getBoundingClientRect();c.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*9).toFixed(2)+'deg');c.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*11).toFixed(2)+'deg')});
 app.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card .ph');if(c){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
 app.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('[data-w]');if(!w)return;e.preventDefault();toggleW(+w.dataset.w)});
+if(document.fonts&&document.fonts.load)document.fonts.load('italic 700 40px "Chakra Petch"');
 /* ---------- start ---------- */
 (async()=>{if(!sb){app.innerHTML='<div class="auth"><div class="glass"><h3 class="serif" style="font-size:28px">Setup needed</h3><p style="color:var(--mut);margin-top:10px">Open index.html and paste your Supabase URL and key at the top. See README-bangla.md.</p></div></div>';return}
  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(async()=>{const r=await sb.auth.getSession();await refreshUser(r.data.session);recovery()},0)});
